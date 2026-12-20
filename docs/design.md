@@ -220,7 +220,7 @@ Speech recognition uses whisper.cpp. Model output is constrained by a grammar, s
 
 **Executor** runs approved actions:
 
-- Jobs start as transient systemd user units inside a dedicated slice, `daemian-jobs.slice`, at idle CPU weight.
+- Jobs start as transient systemd user units inside a dedicated slice, `daemian-jobs.slice`, at idle CPU weight and without network access ([§6.5](#65-enforcement-by-the-operating-system)).
 - Jobs and apps are frozen and thawed through `cgroup.freeze`. Memory is pushed out through `memory.reclaim`.
 - Inference pauses between tokens and can save its sequence state, which frees its memory.
 
@@ -353,10 +353,10 @@ Each line records one decision and the hash of the previous line:
 
 ### 6.5 Enforcement by the operating system
 
-- **No network.**
-  - The systemd unit restricts sockets to Unix sockets with `RestrictAddressFamilies=AF_UNIX`. The restriction is a seccomp filter, so every job Daemian launches inherits it.
-  - `PrivateNetwork=yes` is added where user units support it.
-  - An integration test asserts that `socket(AF_INET, …)` fails inside the unit.
+- **No network** ([ADR 0003](adr/0003-allow-no-network-access.md)).
+  - The daemon's systemd unit restricts sockets to Unix sockets with `RestrictAddressFamilies=AF_UNIX`, a seccomp filter. `PrivateNetwork=yes` is added where user units support it.
+  - Background jobs do not inherit these settings. They run as transient units started by the systemd user manager, not as children of the daemon, so the executor sets the same restrictions on every job unit it creates.
+  - Integration tests assert that `socket(AF_INET, …)` fails inside the daemon's unit and inside a job's unit.
 - **Root.**
   - Privileged work goes only through `daemian-helper`. It accepts a fixed set of commands and validates their arguments.
   - Its polkit action uses `auth_admin`, not `auth_admin_keep`, so every use asks again.
@@ -522,7 +522,7 @@ Significant choices are recorded as Architecture Decision Records in `docs/adr/`
    - Feed malformed model output, and verify it is rejected.
    - Freeze a process that is stuck in the kernel, and verify the freeze times out and is reported.
 5. **Security tests.**
-   - Network sockets cannot be opened inside the unit.
+   - Network sockets cannot be opened inside the daemon's unit or inside a job's unit.
    - The helper rejects anything outside its allow-list.
    - Instructions hidden in notification text never produce an action.
 6. **Benchmarks.**
