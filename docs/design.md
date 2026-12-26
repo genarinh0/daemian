@@ -4,7 +4,7 @@
 |---|---|
 | **Status** | Draft |
 | **Author** | Genaro Mercado ([@genarinh0](https://github.com/genarinh0)) |
-| **Last updated** | 2026-12-19 |
+| **Last updated** | 2026-12-26 |
 
 ## Contents
 
@@ -495,7 +495,7 @@ Daemian targets one machine. The table shows what Daemian expects and what the t
 | Widget | Quickshell (QML) | Packaged in Arch's `extra` repository. Supports layer-shell and has built-in Unix sockets and JSON. |
 | System interfaces | sd-bus (libsystemd), Wayland client, cgroup files | Standard interfaces, with no extra services |
 | Configuration | TOML | Readable and comment-friendly |
-| Unit tests | GoogleTest or Catch2 (ADR pending) | — |
+| Unit tests | GoogleTest, run through CTest ([ADR 0006](adr/0006-use-googletest-for-unit-tests.md)) | Includes GoogleMock for faking sensors and the executor |
 | Integration tests and benchmarks | Python 3 and pytest | Drive the daemon from outside, the way a user would |
 | Quality | clang-format, clang-tidy, AddressSanitizer, UndefinedBehaviorSanitizer, ThreadSanitizer | Catch errors before they run |
 | CI | GitHub Actions | Build, tests and sanitizers on every pull request |
@@ -577,7 +577,7 @@ Each phase ends with something usable and measurable.
 1. Which router, worker and speech models to use. The hardware is known ([§8](#8-resource-budget)); the choice waits on the Phase 3 benchmarks.
 2. ~~The filesystem for pre-update snapshots.~~ **Resolved:** the root filesystem is ext4, which has no snapshots ([§9](#9-platform)).
 3. How to anchor the audit log's newest hash outside the user's reach.
-4. The JSON and unit-test libraries. To be settled in ADRs.
+4. The JSON library. To be settled in an ADR. ~~The unit-test library.~~ **Resolved:** GoogleTest ([ADR 0006](adr/0006-use-googletest-for-unit-tests.md)).
 5. Whether background inference should keep running at reduced speed while you are active, instead of freezing. CPU inference is limited mainly by memory bandwidth, so it may slow the desktop even at idle CPU weight. To be measured after Phase 2.
 
 ---
