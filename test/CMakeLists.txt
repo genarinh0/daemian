@@ -1,0 +1,5 @@
+add_executable(daemian_test unit/test.cpp)
+target_link_libraries(daemian_test PRIVATE daemian_core GTest::gtest_main)
+
+include(GoogleTest)
+gtest_discover_tests(daemian_test)
