@@ -7,7 +7,7 @@ Thank you for your interest in Daemian. It is a personal project, built by one p
 - **Found a bug or have an idea?** Open an issue.
 - **Want to send code or documentation?** Open an issue first and describe the change, so we can agree on it before you spend time on a pull request. Pull requests without a related issue may be closed.
 
-Daemian is in the design phase, so most discussion is about the [design document](docs/design.md).
+Daemian is in early development. The [design document](docs/design.md) describes what it will do, and its [roadmap](docs/design.md#13-roadmap) lists the phases it is built in.
 
 ## Workflow
 
@@ -62,6 +62,25 @@ Body explaining what changed and why, wrapped at 72 characters.
 - Start the description with a **Summary**. Add **Notes** for anything a reviewer should know.
 - Link the issue the pull request resolves, for example `Closes #12`.
 - Review your own diff in **Files changed** before asking for review.
+
+## Building and testing
+
+The [README](README.md#building) lists the tools you need and the commands to configure, build and test. Before you open a pull request, make sure this passes:
+
+```console
+$ cmake --build --preset debug
+$ ctest --preset debug
+```
+
+CI runs the same build and tests on every pull request.
+
+- **Tests:** unit tests use GoogleTest and live in `test/unit/`. A change in behavior comes with a test.
+- **Where code goes:** the daemon's logic belongs in the `daemian_core` library, so tests can link it. `src/daemian/` holds only `main.cpp`.
+
+## Code style
+
+- **Formatting:** C++ is formatted with `clang-format`, using the Google style set in [`.clang-format`](.clang-format). Format the files you changed with `clang-format -i <files>`.
+- **Static analysis:** [`.clang-tidy`](.clang-tidy) lists the checks in use. Editors that use clangd show them as you type, once the `debug` preset has been configured.
 
 ## Design changes
 

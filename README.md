@@ -2,7 +2,7 @@
 
 Daemian is not a chatbot. It is a local, offline agent for Arch Linux on [niri](https://github.com/niri-wm/niri) that puts your machine to work while you are away and waits for a natural break before it interrupts you.
 
-> **Status:** design phase. There is no code yet. The design is in [`docs/design.md`](docs/design.md), and development starts with Phase 1 of its [roadmap](docs/design.md#13-roadmap).
+> **Status:** early development. The repository builds a placeholder binary and its first unit test, and nothing below is implemented yet. The design is in [`docs/design.md`](docs/design.md), and work is on Phase 1 of its [roadmap](docs/design.md#13-roadmap).
 
 ## What it does
 
@@ -17,6 +17,24 @@ Daemian is not a chatbot. It is a local, offline agent for Arch Linux on [niri](
 A C++ user daemon reads signals from niri, the Wayland idle protocol and the kernel's pressure stall information. A planner decides *when* to act, a local model (llama.cpp and whisper.cpp) proposes *what* to do, and a policy engine decides whether it is allowed. A small Quickshell widget sits on the desktop background and comes to the front when it needs a decision.
 
 The [design document](docs/design.md) covers the architecture, the permission model, the target platform and the roadmap.
+
+## Building
+
+Daemian needs CMake 3.21 or newer, Ninja and a C++20 compiler. On Arch Linux:
+
+```console
+$ sudo pacman -S --needed cmake ninja gcc
+```
+
+Configure, build and run the tests with the `debug` preset:
+
+```console
+$ cmake --preset debug
+$ cmake --build --preset debug
+$ ctest --preset debug
+```
+
+The first configure downloads GoogleTest. The binary is written to `build/build-debug/src/daemian/daemian`. A `release` preset is also available.
 
 ## Scope
 
