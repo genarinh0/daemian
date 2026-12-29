@@ -1,6 +1,6 @@
 #include <iostream>
 
-#include "greetings.h"
+#include "daemian/greetings.h"
 
 int main() {
   std::cout << greetings("Daemian") << "\n";
