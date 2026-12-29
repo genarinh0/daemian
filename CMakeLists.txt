@@ -14,6 +14,13 @@ FetchContent_Declare(
 	GIT_TAG v1.18.0)
 FetchContent_MakeAvailable(googletest)
 
+add_library(daemian_warnings INTERFACE)
+target_compile_options(daemian_warnings INTERFACE
+    -Wall
+    -Wextra
+    -Wpedantic
+)
+
 add_subdirectory(src/daemian_core)
 add_subdirectory(src/daemian)
 add_subdirectory(test)
