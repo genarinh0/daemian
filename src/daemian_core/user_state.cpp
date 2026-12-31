@@ -9,7 +9,7 @@ std::string_view to_string(UserState state) {
       return "Active";
     case UserState::Away:
       return "Away";
-}
+  }
   return "Unknown";
 }
 
