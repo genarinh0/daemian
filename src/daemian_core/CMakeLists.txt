@@ -1,4 +1,4 @@
-add_library(daemian_core STATIC greetings.cpp)
+add_library(daemian_core STATIC greetings.cpp user_state.cpp user_state_tracker.cpp)
 
 target_include_directories(daemian_core PUBLIC include)
 
